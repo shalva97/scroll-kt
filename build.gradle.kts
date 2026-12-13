@@ -36,7 +36,7 @@ val packageApp = tasks.register("packageApp") {
 
         val binary = layout.buildDirectory.file("bin/macosArm64/releaseExecutable/scroll-kt.kexe").get().asFile
         binary.copyTo(macOSDir.resolve("scroll-kt"), overwrite = true)
-        macOSDir.resolve("scroll-kt").setExecutable(true)
+        macOSDir.resolve("scroll-kt").setExecutable(true, false)
 
         val iconFile = projectDir.resolve("AppIcon.icns")
         if (iconFile.exists()) {
@@ -70,6 +70,10 @@ val packageApp = tasks.register("packageApp") {
 
         contentsDir.resolve("Info.plist").writeText(infoPlist)
         
+        val codesign = ProcessBuilder("codesign", "--force", "--deep", "-s", "-", appDir.absolutePath)
+            .inheritIO().start().waitFor()
+        if (codesign != 0) throw GradleException("codesign failed, exit code: $codesign")
+
         println("App bundle created at: ${appDir.absolutePath}")
     }
 }
@@ -102,4 +106,4 @@ val packageInstaller = tasks.register("packageInstaller") {
     }
 }
 
-version = "1.0.1"
+version = "1.0.2"
