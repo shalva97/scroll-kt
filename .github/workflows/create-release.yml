@@ -43,3 +43,17 @@ jobs:
             ./build/dist/ScrollKT.pkg
           tag_name: ${{steps.tag.outputs.tag}}
           name: version v${{steps.tag.outputs.tag}}
+          body: |
+            ## Install
+
+            **Installer package:** [ScrollKT.pkg](https://github.com/${{ github.repository }}/releases/download/${{steps.tag.outputs.tag}}/ScrollKT.pkg)
+
+            **App bundle:** [ScrollKT.app.zip](https://github.com/${{ github.repository }}/releases/download/${{steps.tag.outputs.tag}}/ScrollKT.app.zip)
+
+            The app is not notarized. To avoid the macOS Gatekeeper warning, install from the terminal with `curl` (downloads via `curl` are not quarantined):
+
+            ```bash
+            curl -fsSL https://github.com/${{ github.repository }}/releases/download/${{steps.tag.outputs.tag}}/ScrollKT.pkg -o /tmp/ScrollKT.pkg \
+              && sudo installer -pkg /tmp/ScrollKT.pkg -target / \
+              && rm /tmp/ScrollKT.pkg
+            ```

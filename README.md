@@ -15,6 +15,28 @@ Scroll-KT is a macOS application written in Kotlin/Native that makes mouse scrol
 - **Standalone App Bundle**: Can be packaged as a standard `.app` for the `/Applications` folder.
 - **Installer Package**: Supports building a `.pkg` installer for easy distribution.
 
+## Install
+
+The app is not notarized, so downloading it with a browser makes macOS Gatekeeper block it. Files downloaded with `curl` don't get the quarantine flag, so installing from the terminal avoids the warning:
+
+```bash
+curl -fsSL https://github.com/shalva97/scroll-kt/releases/latest/download/ScrollKT.app.zip -o /tmp/ScrollKT.app.zip \
+  && unzip -oq /tmp/ScrollKT.app.zip -d /Applications \
+  && xattr -cr /Applications/ScrollKT.app \
+  && rm /tmp/ScrollKT.app.zip \
+  && open /Applications/ScrollKT.app
+```
+
+Prefer the installer package? Download [ScrollKT.pkg](https://github.com/shalva97/scroll-kt/releases/latest/download/ScrollKT.pkg) from the latest release, or install it from the terminal (also avoids the Gatekeeper warning):
+
+```bash
+curl -fsSL https://github.com/shalva97/scroll-kt/releases/latest/download/ScrollKT.pkg -o /tmp/ScrollKT.pkg \
+  && sudo installer -pkg /tmp/ScrollKT.pkg -target / \
+  && rm /tmp/ScrollKT.pkg
+```
+
+Requires an Apple Silicon Mac. See [Usage](#usage) for granting Accessibility permission on first launch.
+
 ## How to Build
 
 ### Prerequisites
@@ -43,15 +65,6 @@ The installer will be available at `build/dist/ScrollKT.pkg`.
 4. In System Settings, enable **ScrollKT** under **Privacy & Security > Accessibility**.
 5. The app will automatically start working once the toggle is enabled.
 6. (Optional) Enable **"Start at Login"** from the tray menu to have the app start automatically.
-
-## Project Structure
-
-- `src/macosArm64Main/kotlin/com/example/scrollkt/`
-    - `Main.kt`: Application entry point and lifecycle management.
-    - `AppDelegate.kt`: Handles the tray icon, menu updates, and system integrations.
-    - `EventTap.kt`: Contains the core logic for intercepting and modifying scroll events.
-- `AppIcon.icns`: Abstract application icon.
-- `build.gradle.kts`: Build configuration including packaging tasks.
 
 ## Customization
 

@@ -14,11 +14,11 @@ kotlin {
     }
 
     sourceSets {
-        val macosArm64Main by getting
+        val macosArm64Main = getByName("macosArm64Main")
     }
 }
 
-val packageApp by tasks.creating {
+val packageApp = tasks.register("packageApp") {
     group = "distribution"
     description = "Packages the executable into a macOS .app bundle"
     dependsOn("linkReleaseExecutableMacosArm64")
@@ -74,7 +74,7 @@ val packageApp by tasks.creating {
     }
 }
 
-val packageInstaller by tasks.creating {
+val packageInstaller = tasks.register("packageInstaller") {
     group = "distribution"
     description = "Creates a macOS installer package (.pkg) for the app"
     dependsOn(packageApp)
@@ -102,4 +102,4 @@ val packageInstaller by tasks.creating {
     }
 }
 
-version = "1.0.0"
+version = "1.0.1"

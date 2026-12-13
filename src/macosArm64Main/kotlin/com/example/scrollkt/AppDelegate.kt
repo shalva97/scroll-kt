@@ -117,7 +117,10 @@ class AppDelegate : NSObject(), NSApplicationDelegateProtocol {
         if (statusItem == null) {
             val statusBar = NSStatusBar.systemStatusBar
             statusItem = statusBar.statusItemWithLength(NSVariableStatusItemLength)
-            statusItem?.button?.title = "Scroll-KT"
+            statusItem?.button?.apply {
+                title = "W"
+                font = NSFont.boldSystemFontOfSize(16.0)
+            }
         }
         statusItem?.setMenu(menu)
     }
